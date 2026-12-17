@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Container, Section } from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/faq")({
       {
         name: "description",
         content:
-          "Perguntas frequentes sobre a VoxAir Systems: sistema integrado, Dock, autonomia com supervisão humana, estágio TRL 3–4 e como investidores podem conhecer mais.",
+          "Perguntas frequentes sobre serviços agrícolas, kit integrado, VANT de análise, Dock robótico, inteligência artificial e SaaS da VoxAir Systems.",
       },
       { property: "og:title", content: "FAQ — VoxAir Systems" },
       {
@@ -54,8 +54,7 @@ function FaqPage() {
               Perguntas frequentes
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-deep-foreground/65">
-              Respostas diretas sobre o que a VoxAir Systems constrói, em que estágio está e como o
-              sistema funciona.
+              Conheça a tecnologia, o modelo comercial e o estágio de desenvolvimento da plataforma.
             </p>
           </Reveal>
         </Container>
@@ -65,6 +64,13 @@ function FaqPage() {
         <FaqAccordion />
         <Reveal className="mt-10">
           <ShareButton title="FAQ — VoxAir Systems" />
+        </Reveal>
+      </Section>
+      <Section tone="deep">
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <h2 className="text-3xl font-semibold sm:text-4xl">Ainda tem dúvidas?</h2>
+          <p className="mt-4 text-deep-foreground/70">Converse com a VoxAir sobre tecnologia, serviços, aquisição futura de kits ou parcerias.</p>
+          <Link to="/contato" search={{ assunto: "Tecnologia" }} className="mt-7 inline-flex rounded-md bg-accent px-6 py-3 text-sm font-medium text-accent-foreground hover:opacity-90">Fale com a VoxAir</Link>
         </Reveal>
       </Section>
     </main>
