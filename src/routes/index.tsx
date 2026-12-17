@@ -122,93 +122,74 @@ function Hero() {
 }
 
 
+
 function Problema() {
   return (
     <Section id="problema" tone="surface">
       <SectionHeader
         index="01"
         eyebrow="O problema"
-        title="A pulverização convencional é cara, imprecisa e dependente de janelas curtas"
-        description="Aplicar insumos no momento certo, na dose certa e no lugar certo continua sendo um dos maiores gargalos. Drones já resolvem parte dessa equação em propriedades médias/pequenas, mas grandes áreas seguem presas à ineficiência dos autopropelidos."
+        title="A agricultura exige mais eficiência."
+        description="Custos, limitações operacionais e informações fragmentadas desafiam a produtividade no campo."
       />
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-        {[
-          [
-            "Janela operacional curta",
-            "Condições de clima e estágio da cultura limitam o período útil de aplicação; atrasos custam produtividade.",
-            "/images/problema-janela.webp",
-            "Nuvens de tempestade se aproximando de uma lavoura",
-          ],
-          [
-            "Precisão limitada",
-            "Aplicações uniformes em áreas heterogêneas geram desperdício de insumo e tratamento inadequado de parte do talhão.",
-            "/images/problema-desperdicio.webp",
-            "Vista aérea de lavoura com manchas irregulares e mapa de calor",
-          ],
-          [
-            "Custo e disponibilidade de operação",
-            "Máquinas de grande porte, deslocamento, compactação de solo e dependência de mão de obra qualificada elevam o custo por hectare.",
-            "/images/problema-maquina.webp",
-            "Pulverizador autopropelido em lavoura com marcas de compactação no solo",
-          ],
-          [
-            "Pouco registro do que foi feito",
-            "Boa parte das operações termina sem dado estruturado sobre onde, quando e como o insumo foi aplicado.",
-            "/images/problema-registro.webp",
-            "Produtor no campo olhando uma prancheta em branco",
-          ],
-        ].map(([t, d, img, alt], i) => (
-          <Reveal
-            key={t}
-            delay={i * 60}
-            className="overflow-hidden rounded-lg border border-border bg-card p-6"
-          >
-            <Photo src={img} alt={alt} className="-mx-6 -mt-6 mb-5" />
-            <h3 className="text-[15px] font-semibold">{t}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d}</p>
-          </Reveal>
-        ))}
+      <div className="mt-10 grid gap-8 md:grid-cols-2">
+        <Reveal className="overflow-hidden rounded-xl border border-border bg-card">
+          <Photo
+            src="/images/problema-maquina.webp"
+            alt="Pulverizador autopropelido em uma lavoura"
+            ratio="aspect-video"
+          />
+
+          <div className="p-6 sm:p-8">
+            <h3 className="text-xl font-semibold">
+              Custo operacional
+            </h3>
+
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Máquinas pesadas, logística e impacto no solo
+              influenciam a eficiência das operações agrícolas.
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal
+          delay={80}
+          className="overflow-hidden rounded-xl border border-border bg-card"
+        >
+          <Photo
+            src="/images/problema-registro.webp"
+            alt="Produtor rural consultando registros em uma prancheta"
+            ratio="aspect-video"
+          />
+
+          <div className="p-6 sm:p-8">
+            <h3 className="text-xl font-semibold">
+              Rastreabilidade limitada
+            </h3>
+
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Registros fragmentados dificultam o acompanhamento
+              das aplicações e as decisões agronômicas.
+            </p>
+          </div>
+        </Reveal>
       </div>
 
-      <Reveal className="mt-14">
-        <h3 className="text-xl font-semibold">Dimensionamento do problema</h3>
-        <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
-          Os indicadores abaixo refletem nossa estratégia de coleta de dados. Serão atualizados progressivamente com métricas operacionais verificadas.
+      <Reveal className="mt-8 border-l-2 border-accent pl-5">
+        <h3 className="text-base font-semibold">
+          Janelas de aplicação
+        </h3>
+
+        <p className="mt-2 text-sm text-muted-foreground">
+          Condições meteorológicas e o estágio da cultura
+          limitam o tempo disponível para operar.
         </p>
       </Reveal>
-      <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-        <StatCard
-          status="A validar"
-          label="Custo por hectare"
-          value="—"
-          description="Custo da aplicação convencional comparado à operação com frota coordenada. Será medido em testes próprios."
-        />
-        <StatCard
-          delay={60}
-          status="A validar"
-          label="Área tratada por dia"
-          value="—"
-          description="Capacidade operacional por ciclo de missão com apoio do Dock. Depende da demonstração integrada."
-        />
-        <StatCard
-          delay={120}
-          status="A validar"
-          label="Redução de insumo"
-          value="—"
-          description="Ganho potencial de aplicação dirigida por missão frente à aplicação uniforme."
-        />
-        <StatCard
-          delay={180}
-          status="A validar"
-          label="Rastreabilidade da aplicação"
-          value="—"
-          description="Percentual de operações com registro estruturado por talhão e por missão."
-        />
-      </div>
     </Section>
   );
 }
+
 
 function Solucao() {
   return (
