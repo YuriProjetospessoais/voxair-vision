@@ -6,17 +6,9 @@ export const Route = createFileRoute("/mercado")({
   head: () => ({
     meta: [
       { title: "Mercado e modelo de negócio — VoxAir Systems" },
-      {
-        name: "description",
-        content:
-          "Oportunidade de mercado e modelo de negócio da VoxAir Systems: serviço B2B de pulverização, evolução para hardware + SaaS e visão de ecossistema.",
-      },
-      { property: "og:title", content: "Mercado e modelo de negócio — VoxAir Systems" },
-      {
-        property: "og:description",
-        content:
-          "Como a VoxAir entra no mercado agrícola, valida a tecnologia, monetiza e escala.",
-      },
+      { name: "description", content: "Oportunidades na agricultura de precisão, posicionamento competitivo e estratégia de entrada da VoxAir Systems." },
+      { property: "og:title", content: "Mercado — VoxAir Systems" },
+      { property: "og:description", content: "Entrar operando. Escalar como plataforma." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/mercado" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -26,28 +18,34 @@ export const Route = createFileRoute("/mercado")({
   component: MercadoPage,
 });
 
+const culturas = [
+  { name: "Soja", value: 315.194904 },
+  { name: "Milho", value: 122.109852 },
+];
+
+const segmentos = [
+  { title: "Produtores rurais", body: "Propriedades com demanda recorrente por aplicações e interesse em reduzir a complexidade operacional." },
+  { title: "Cooperativas e grupos agrícolas", body: "Organizações capazes de agregar demanda, organizar operações e apoiar a validação regional." },
+  { title: "Prestadores de serviços", body: "Potenciais parceiros para expansão da plataforma após a validação do sistema integrado." },
+];
+
+const comparacao = [
+  ["Pulverizador terrestre", "Capacidade de aplicação em grandes áreas", "Tráfego sobre o solo e condições de acesso"],
+  ["Aeronave agrícola tripulada", "Cobertura de grandes extensões", "Infraestrutura, logística e requisitos operacionais"],
+  ["Drone agrícola convencional", "Flexibilidade e aplicação localizada", "Autonomia energética e reposição de calda"],
+  ["Plataforma VoxAir (conceito)", "Integração de frota, Dock e dados", "Desempenho, segurança e viabilidade ainda a validar"],
+];
+
+const dimensionamento = [
+  { label: "TAM", title: "Mercado total", body: "Área anual de aplicações tecnicamente elegíveis × preço de serviço por hectare." },
+  { label: "SAM", title: "Mercado atendível", body: "Recorte do TAM compatível com culturas, regiões, tecnologia e requisitos regulatórios." },
+  { label: "SOM", title: "Mercado alcançável", body: "Parcela do SAM limitada pela capacidade anual da frota, disponibilidade do Dock e demanda contratável." },
+];
+
 const fases = [
-  {
-    fase: "Fase 1",
-    title: "Serviço B2B",
-    subtitle: "Pulverização como serviço",
-    body: "A VoxAir opera a tecnologia. Entrada de mercado com ciclo curto de validação técnica e operacional, sem exigir que o produtor compre equipamento.",
-    status: "Estratégia de entrada",
-  },
-  {
-    fase: "Fase 2",
-    title: "Hardware + SaaS",
-    subtitle: "Drones + Dock + software",
-    body: "Com a operação validada, o sistema passa a ser fornecido a terceiros, combinando hardware e assinatura de software.",
-    status: "Visão de médio prazo",
-  },
-  {
-    fase: "Fase 3",
-    title: "Ecossistema",
-    subtitle: "Dados, insumos e serviços complementares",
-    body: "Expansão da plataforma para camadas adicionais de valor a partir dos dados operacionais gerados pela frota.",
-    status: "Visão de longo prazo",
-  },
+  { label: "01 / Entrada", title: "Serviço B2B", body: "Pulverização como serviço, operada pela VoxAir após validação e autorizações aplicáveis.", revenue: "Receita por hectare aplicado ou contrato de serviço." },
+  { label: "02 / Expansão", title: "Hardware + SaaS", body: "Fornecimento de aeronaves e Dock a terceiros, integrado ao software de gestão.", revenue: "Venda ou locação de hardware e assinatura de software." },
+  { label: "03 / Plataforma", title: "Ecossistema", body: "Integração futura de dados agrícolas e serviços complementares.", revenue: "Serviços adicionais e inteligência agrícola, sujeitos à validação comercial." },
 ];
 
 function MercadoPage() {
@@ -55,74 +53,111 @@ function MercadoPage() {
     <main>
       <div className="border-b border-border tech-grid">
         <Container className="py-20 sm:py-24">
-          <Reveal>
+          <Reveal className="max-w-4xl">
             <p className="eyebrow">Mercado</p>
-            <h1 className="mt-4 max-w-3xl text-4xl leading-tight font-semibold sm:text-5xl">
-              Um mercado grande, uma entrada estreita e deliberada
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              A agricultura brasileira é uma das maiores operações de aplicação de insumos do mundo,
-              e a pulverização por drones é um segmento em formação. A VoxAir entra por um recorte
-              específico dessa cadeia: a operação.
-            </p>
+            <h1 className="mt-4 text-4xl font-semibold leading-tight sm:text-5xl">Entrar operando. Escalar como plataforma.</h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">Uma estratégia de entrada focada na prestação de serviços agrícolas, com evolução planejada para hardware, software e inteligência de dados.</p>
           </Reveal>
         </Container>
       </div>
 
-      <Section>
-        <SectionHeader
-          index="01"
-          eyebrow="Dimensionamento"
-          title="Sobre números de mercado"
-          description="Preferimos poucos números confiáveis a muitos números questionáveis. Estimativas de TAM, SAM e SOM, bem como projeções financeiras, são compartilhadas em materiais dedicados a investidores, com fonte e metodologia declaradas — e não publicadas aqui como se fossem fatos consolidados."
-        />
-        <Reveal className="mt-8 grid gap-4 sm:grid-cols-3">
-          {[
-            ["Fato", "Dado verificável com fonte declarada."],
-            ["Estimativa / benchmark", "Referência de terceiros ou aproximação, sempre identificada."],
-            ["Projeção", "Cenário construído pela empresa, nunca apresentado como histórico."],
-          ].map(([t, d], i) => (
-            <div key={t} className="rounded-lg border border-border p-5" style={{ transitionDelay: `${i * 60}ms` }}>
-              <p className="eyebrow text-accent">{t}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d}</p>
+      <Section id="oportunidade" tone="surface">
+        <SectionHeader index="01" eyebrow="Contexto econômico" title="A escala da agricultura brasileira." description="Soja e milho ilustram a relevância econômica das culturas de interesse para aplicações agrícolas." />
+        <div className="mt-10 grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
+          <Reveal className="rounded-xl border border-border bg-card p-7">
+            <p className="eyebrow text-accent">Brasil / PAM 2025</p>
+            <p className="mt-4 text-4xl font-semibold sm:text-5xl">R$ 437,3 bi</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Valor da produção de soja e milho somadas em 2025. Indicador de contexto econômico, não de receita disponível para pulverização.</p>
+          </Reveal>
+          <Reveal className="rounded-xl border border-border bg-card p-7">
+            <h3 className="text-lg font-semibold">Valor da produção por cultura</h3>
+            <p className="mt-1 text-xs text-muted-foreground">Brasil, 2025 · R$ bilhões · escala linear a partir de zero</p>
+            <div className="mt-7 space-y-6">
+              {culturas.map((c) => (
+                <div key={c.name}>
+                  <div className="mb-2 flex justify-between gap-3 text-sm"><span>{c.name}</span><span className="font-semibold tabular-nums">{c.value.toLocaleString("pt-BR", { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</span></div>
+                  <div className="h-5 overflow-hidden rounded bg-secondary" role="img" aria-label={`${c.name}: ${c.value.toFixed(1)} bilhões de reais`}>
+                    <div className="h-full rounded bg-accent" style={{ width: `${c.value / 350 * 100}%` }} />
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-        </Reveal>
-        <Reveal className="mt-8">
-          <Link
-            to="/contato"
-            search={{ assunto: "Investimento" }}
-            className="inline-flex rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-secondary"
-          >
-            Solicitar materiais de mercado
-          </Link>
-        </Reveal>
+            <div className="mt-3 flex justify-between text-xs text-muted-foreground"><span>0</span><span>175</span><span>350</span></div>
+          </Reveal>
+        </div>
+        <p className="mt-5 text-xs leading-relaxed text-muted-foreground">Fonte: IBGE, Produção Agrícola Municipal (PAM), 2025. Valores nominais, arredondados. <a className="underline underline-offset-4" href="https://www.ibge.gov.br/indicadores/agropecu%C3%A1ria" target="_blank" rel="noopener noreferrer">Consultar indicadores do IBGE</a>.</p>
       </Section>
 
-      <Section tone="surface" id="modelo">
-        <SectionHeader
-          index="02"
-          eyebrow="Modelo de negócio"
-          title="Entrar operando, escalar como plataforma"
-          description="Como a empresa entra no mercado, valida a tecnologia, monetiza e escala."
-        />
-        <ol className="mt-10 grid gap-6 md:grid-cols-3">
+      <Section id="clientes">
+        <SectionHeader index="02" eyebrow="Segmentos de interesse" title="Uma entrada comercial direcionada." description="Públicos potenciais para validação de demanda, operação e expansão da plataforma." />
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {segmentos.map((s, i) => (
+            <Reveal key={s.title} delay={i * 80} className="border-t border-border pt-6">
+              <p className="eyebrow text-accent">0{i + 1}</p>
+              <h3 className="mt-3 text-xl font-semibold">{s.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="competitividade" tone="surface">
+        <SectionHeader index="03" eyebrow="Posicionamento" title="O diferencial está na integração." description="A proposta é coordenar aplicação, atendimento terrestre e dados em uma mesma arquitetura, complementando as alternativas existentes." />
+        <div className="mt-10 overflow-x-auto rounded-xl border border-border bg-card">
+          <table className="w-full min-w-[650px] text-left text-sm">
+            <caption className="sr-only">Comparação qualitativa de modalidades de aplicação agrícola</caption>
+            <thead className="border-b border-border bg-secondary"><tr><th scope="col" className="p-4">Modalidade</th><th scope="col" className="p-4">Característica</th><th scope="col" className="p-4">Aspecto operacional</th></tr></thead>
+            <tbody>
+              {comparacao.map(([nome, vantagem, limite], i) => (
+                <tr key={nome} className={`border-b border-border last:border-0 ${i === comparacao.length - 1 ? "bg-accent/10" : ""}`}>
+                  <th scope="row" className="p-4 font-medium">{nome}</th><td className="p-4 text-muted-foreground">{vantagem}</td><td className="p-4 text-muted-foreground">{limite}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Comparação conceitual, sem ensaios comparativos. A adequação de cada modalidade depende da cultura, área, condições ambientais e operação.</p>
+      </Section>
+
+      <Section id="dimensionamento">
+        <SectionHeader index="04" eyebrow="TAM / SAM / SOM" title="Dimensionar antes de projetar." description="Metodologia prevista para estimar o mercado de serviços de aplicação, sem confundir valor da produção agrícola com mercado endereçável." />
+        <div className="mt-10 space-y-3">
+          {dimensionamento.map((m, i) => (
+            <Reveal key={m.label} className="flex flex-col gap-3 rounded-lg border border-border bg-card p-5 sm:flex-row sm:items-center sm:gap-6" delay={i * 70}>
+              <p className="w-24 shrink-0 text-2xl font-semibold text-accent">{m.label}</p>
+              <div><h3 className="font-semibold">{m.title}</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">{m.body}</p></div>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted-foreground">Área de aplicações considera hectares tratados por aplicação, inclusive recorrências quando pertinentes. Valores de mercado dependem de preços observados, demanda, elegibilidade técnica e capacidade operacional validada. Não há estimativa financeira pública consolidada nesta página.</p>
+        <Link to="/contato" search={{ assunto: "Investimento" }} className="mt-6 inline-flex rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-secondary">Solicitar materiais de mercado</Link>
+      </Section>
+
+      <Section id="modelo" tone="surface">
+        <SectionHeader index="05" eyebrow="Modelo de negócio" title="Três etapas de evolução." description="Uma estratégia condicionada à maturidade técnica e à validação comercial." />
+        <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {fases.map((f, i) => (
-            <Reveal as="li" key={f.fase} delay={i * 80} className="relative rounded-lg border border-border bg-card p-7">
-              <p className="eyebrow text-accent">{f.fase}</p>
+            <Reveal as="li" key={f.label} delay={i * 80} className="rounded-xl border border-border bg-card p-6">
+              <p className="eyebrow text-accent">{f.label}</p>
               <h3 className="mt-3 text-xl font-semibold">{f.title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{f.subtitle}</p>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
-              <p className="mt-5 inline-flex rounded border border-border px-2.5 py-1 text-xs text-muted-foreground">
-                {f.status}
-              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+              <div className="mt-5 border-t border-border pt-4"><p className="text-xs font-medium">Monetização prevista</p><p className="mt-2 text-sm text-muted-foreground">{f.revenue}</p></div>
             </Reveal>
           ))}
         </ol>
-        <p className="mt-6 text-sm text-muted-foreground">
-          As fases 2 e 3 representam estratégia e visão de longo prazo — não operações comerciais
-          existentes.
-        </p>
+        <p className="mt-5 text-sm text-muted-foreground">As etapas representam estratégia futura, não operações comerciais existentes nem receitas realizadas.</p>
+      </Section>
+
+      <Section tone="deep">
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow text-deep-foreground/60">Parcerias e investimento</p>
+          <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Construir valor a partir da operação.</h2>
+          <p className="mx-auto mt-4 max-w-xl text-deep-foreground/70">Conheça a estratégia de desenvolvimento e as oportunidades de colaboração com a VoxAir.</p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link to="/investidores" className="rounded-md bg-accent px-6 py-3 text-sm font-medium text-accent-foreground hover:opacity-90">Área de investidores</Link>
+            <Link to="/contato" className="rounded-md border border-deep-foreground/30 px-6 py-3 text-sm font-medium">Fale com a VoxAir</Link>
+          </div>
+        </Reveal>
       </Section>
     </main>
   );
