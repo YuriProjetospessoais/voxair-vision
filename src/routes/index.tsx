@@ -63,29 +63,35 @@ function Home() {
   );
 }
 
+
 function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-border tech-grid">
       <Container className="grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 xl:gap-24">
         <div>
           <Reveal>
-            <p className="eyebrow">Autonomous Systems · Robotics · AgTech</p>
+            <p className="eyebrow">
+              Autonomous Systems · Robotics · AgTech
+            </p>
+
             <h1 className="mt-5 text-4xl leading-[1.08] font-semibold sm:text-5xl lg:text-[3.4rem]">
-              Sistemas autônomos para uma nova geração da agricultura.
+              O futuro da agricultura é autônomo.
             </h1>
-            <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">
-              A VoxAir Systems desenvolve uma plataforma integrada de hardware, software e dados
-              para pulverização agrícola de precisão. Frotas de drones coordenadas por software,
-              apoiadas por um Dock e por um registro completo de cada aplicação.
+
+            <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-muted-foreground">
+              Desenvolvemos uma plataforma que integra drones coordenados,
+              robótica e inteligência artificial para a agricultura de precisão.
             </p>
           </Reveal>
+
           <Reveal delay={120} className="mt-9 flex flex-wrap gap-3">
-            <a
-              href="#problema"
+            <Link
+              to="/tecnologia"
               className="rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
-              Conheça a VoxAir
-            </a>
+              Conheça a tecnologia
+            </Link>
+
             <Link
               to="/contato"
               className="rounded-md border border-border bg-background px-5 py-3 text-sm font-medium transition-colors hover:bg-secondary"
@@ -93,17 +99,19 @@ function Hero() {
               Fale conosco
             </Link>
           </Reveal>
-          <Reveal delay={200} className="mt-9 flex flex-wrap gap-x-8 gap-y-2 text-sm text-muted-foreground">
-            <span>Hardware + Software + Dados</span>
-            <span>Frota coordenada com supervisão humana</span>
-            <span>Estágio: TRL 3–4</span>
+
+          <Reveal delay={200} className="mt-8 text-sm text-muted-foreground">
+            <span>Tecnologia em desenvolvimento · TRL 3–4 declarado</span>
           </Reveal>
         </div>
 
-        <Reveal delay={140} className="overflow-hidden rounded-xl border border-border">
+        <Reveal
+          delay={140}
+          className="overflow-hidden rounded-xl border border-border"
+        >
           <Photo
             src="/images/hero.webp"
-            alt="Frota de drones agrícolas coordenada sobre uma lavoura, com operador supervisionando"
+            alt="Representação conceitual de drones agrícolas coordenados sobre uma lavoura"
             priority
             ratio="aspect-[4/3]"
           />
@@ -112,6 +120,7 @@ function Hero() {
     </section>
   );
 }
+
 
 function Problema() {
   return (
