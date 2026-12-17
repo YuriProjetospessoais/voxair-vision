@@ -104,11 +104,11 @@ function Hero() {
           className="overflow-hidden rounded-xl border border-border"
         >
           <Photo
-            src="/images/hero.webp"
-            alt="Representação conceitual de drones agrícolas coordenados sobre uma lavoura"
-            priority
-            ratio="aspect-[4/3]"
-          />
+  src="/images/voxair-ecosystem.webp"
+  alt="Conceito integrado VoxAir com drones agrícolas coordenados, estação robótica, troca de baterias e abastecimento de calda"
+  priority
+  ratio="aspect-video"
+/>
         </Reveal>
       </Container>
     </section>
@@ -117,72 +117,67 @@ function Hero() {
 
 
 
+
 function Problema() {
+  const problemas = [
+    {
+      title: "Custo operacional",
+      body: "Máquinas pesadas, logística e impacto no solo.",
+      image: "/images/problema-maquina.webp",
+      alt: "Pulverizador autopropelido em uma lavoura",
+    },
+    {
+      title: "Janelas de aplicação",
+      body: "Condições meteorológicas limitam o tempo disponível para operar.",
+      image: "/images/problema-janela.webp",
+      alt: "Lavoura de soja com uma frente de chuva se aproximando",
+    },
+    {
+      title: "Rastreabilidade limitada",
+      body: "Registros fragmentados dificultam decisões agronômicas.",
+      image: "/images/problema-registro.webp",
+      alt: "Produtor rural consultando registros em uma prancheta",
+    },
+  ];
+
   return (
     <Section id="problema" tone="surface">
       <SectionHeader
         index="01"
         eyebrow="O problema"
         title="A agricultura exige mais eficiência."
-        description="Custos, limitações operacionais e informações fragmentadas desafiam a produtividade no campo."
+        description="Desafios operacionais que impactam a produtividade no campo."
       />
 
-      <div className="mt-10 grid gap-8 md:grid-cols-2">
-        <Reveal className="overflow-hidden rounded-xl border border-border bg-card">
-          <Photo
-            src="/images/problema-maquina.webp"
-            alt="Pulverizador autopropelido em uma lavoura"
-            ratio="aspect-video"
-          />
+      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {problemas.map((item, i) => (
+          <Reveal
+            key={item.title}
+            delay={i * 80}
+            className="overflow-hidden rounded-xl border border-border bg-card"
+          >
+            <Photo
+              src={item.image}
+              alt={item.alt}
+              ratio="aspect-video"
+            />
 
-          <div className="p-6 sm:p-8">
-            <h3 className="text-xl font-semibold">
-              Custo operacional
-            </h3>
+            <div className="p-6">
+              <h3 className="text-xl font-semibold">
+                {item.title}
+              </h3>
 
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Máquinas pesadas, logística e impacto no solo
-              influenciam a eficiência das operações agrícolas.
-            </p>
-          </div>
-        </Reveal>
-
-        <Reveal
-          delay={80}
-          className="overflow-hidden rounded-xl border border-border bg-card"
-        >
-          <Photo
-            src="/images/problema-registro.webp"
-            alt="Produtor rural consultando registros em uma prancheta"
-            ratio="aspect-video"
-          />
-
-          <div className="p-6 sm:p-8">
-            <h3 className="text-xl font-semibold">
-              Rastreabilidade limitada
-            </h3>
-
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Registros fragmentados dificultam o acompanhamento
-              das aplicações e as decisões agronômicas.
-            </p>
-          </div>
-        </Reveal>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {item.body}
+              </p>
+            </div>
+          </Reveal>
+        ))}
       </div>
-
-      <Reveal className="mt-8 border-l-2 border-accent pl-5">
-        <h3 className="text-base font-semibold">
-          Janelas de aplicação
-        </h3>
-
-        <p className="mt-2 text-sm text-muted-foreground">
-          Condições meteorológicas e o estágio da cultura
-          limitam o tempo disponível para operar.
-        </p>
-      </Reveal>
     </Section>
   );
 }
+
 
 
 
@@ -197,21 +192,21 @@ function Solucao() {
       alt: "Drone agrícola pulverizando uma lavoura",
     },
     {
-      index: "02",
-      tag: "Automação terrestre",
-      title: "Dock robótico",
-      body: "Estação projetada para automatizar a troca de baterias e o abastecimento de calda.",
-      image: "/images/solucao-dock.webp",
-      alt: "Representação de drone agrícola pousado em uma plataforma",
-    },
+  index: "02",
+  tag: "Automação terrestre",
+  title: "Dock robótico",
+  body: "Estação projetada para automatizar a troca de baterias e o abastecimento de calda.",
+  image: "/images/dock-robotico.webp",
+  alt: "Conceito de estação automatizada com braço robótico, armazenamento de baterias e sistema de abastecimento de calda agrícola",
+},
     {
-      index: "03",
-      tag: "Software",
-      title: "Swarm Control",
-      body: "Planejamento, distribuição e coordenação inteligente de missões entre múltiplas aeronaves.",
-      image: "/images/solucao-software.webp",
-      alt: "Representação conceitual de uma frota coordenada de drones",
-    },
+  index: "03",
+  tag: "Software",
+  title: "Swarm Control",
+  body: "Planejamento, distribuição e coordenação inteligente de missões entre múltiplas aeronaves.",
+  image: "/images/solucao-software.webp",
+  alt: "Interface conceitual VoxAir Mission Control com planejamento de missões e telemetria de uma frota de drones agrícolas",
+},
     {
       index: "04",
       tag: "Inteligência artificial",
