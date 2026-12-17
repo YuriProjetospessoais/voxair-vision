@@ -1,72 +1,120 @@
+
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Container, Section, SectionHeader } from "@/components/site/Section";
+import {
+  Container,
+  Section,
+  SectionHeader,
+} from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
 import { MissionFlow } from "@/components/site/MissionFlow";
+import { Photo } from "@/components/site/Photo";
 
 export const Route = createFileRoute("/solucoes")({
   head: () => ({
     meta: [
-      { title: "Soluções — VoxAir Systems | Drone, Dock, software e dados" },
+      {
+        title:
+          "Soluções — VoxAir Systems | Drones, Robótica e Inteligência Agrícola",
+      },
       {
         name: "description",
         content:
-          "Plataforma integrada da VoxAir Systems para pulverização agrícola de precisão: aeronaves, Dock, software de coordenação de frota e dados operacionais.",
+          "Conheça a plataforma integrada da VoxAir: drones agrícolas, Dock robótico, coordenação de frotas e inteligência artificial.",
       },
-      { property: "og:title", content: "Soluções — VoxAir Systems" },
+      {
+        property: "og:title",
+        content: "Soluções — VoxAir Systems",
+      },
       {
         property: "og:description",
         content:
-          "Drone, Dock, software de missão e dados: como os componentes da plataforma VoxAir funcionam de forma integrada.",
+          "Quatro pilares tecnológicos integrados para a agricultura de precisão.",
       },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/solucoes" },
-      { name: "twitter:card", content: "summary_large_image" },
+      {
+        property: "og:type",
+        content: "website",
+      },
+      {
+        property: "og:url",
+        content: "/solucoes",
+      },
+      {
+        name: "twitter:card",
+        content: "summary_large_image",
+      },
     ],
-    links: [{ rel: "canonical", href: "/solucoes" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "/solucoes",
+      },
+    ],
   }),
   component: SolucoesPage,
 });
 
-const blocks = [
+const solucoes = [
   {
+    id: "fleet",
+    index: "01",
     tag: "Hardware aéreo",
-    title: "Drone de aplicação",
-    body: "Aeronave dedicada à aplicação de insumos, projetada para operar como parte de uma frota coordenada — e não como equipamento isolado pilotado manualmente.",
+    name: "VoxAir Fleet",
+    title: "Aeronaves projetadas para operar em conjunto.",
+    body: "Drones agrícolas projetados para pulverização de precisão, execução coordenada de missões e integração com a infraestrutura terrestre.",
+    image: "/images/solucao-drone.webp",
+    alt: "Drone agrícola pulverizando uma lavoura",
     points: [
-      "Aplicação dirigida por missão definida em software",
-      "Operação integrada ao Dock entre voos",
-      "Telemetria e registro de cada aplicação",
+      "Aplicação direcionada",
+      "Telemetria e monitoramento",
+      "Integração com o Dock",
     ],
   },
   {
-    tag: "Infraestrutura de solo",
-    title: "Dock Automatizado",
-    body: "Hub operacional e inteligência de campo. Um braço robótico integrado que automatiza recarga, preparação e análise entre missões. Recebe dados em tempo real do voo (espectral, RGB, dados de aplicação) e executa análise de cultura via machine learning — identificando variabilidade, pragas e eficácia da aplicação. Dados compartilhados em tempo real com o dono da propriedade e o agrônomo via dashboard.",
+    id: "dock",
+    index: "02",
+    tag: "Robótica e automação",
+    name: "VoxAir Dock",
+    title: "Menos interrupções. Mais continuidade.",
+    body: "Estação terrestre projetada para automatizar o atendimento das aeronaves entre missões, integrando robótica, gerenciamento energético e abastecimento de calda.",
+    image: "/images/dock-robotico.webp",
+    alt: "Estação conceitual com braço robótico, baterias e sistema de abastecimento",
     points: [
-      "Ciclo automático: retorno → análise → recarga → nova missão",
-      "Inteligência em campo: ML analisa variabilidade e recomenda ajustes",
-      "Acesso em tempo real: proprietário e agrônomo acompanham operação e resultados",
-      "Reduz intervenção manual e viabiliza operações contínuas (24h)",
+      "Troca automatizada de baterias",
+      "Abastecimento automatizado de calda",
+      "Manipulação robótica",
+      "Sensores e segurança operacional",
     ],
   },
   {
-    tag: "Software",
-    title: "Planejamento e coordenação de frota",
-    body: "Camada que transforma uma área a ser tratada em missões executáveis, distribuídas entre múltiplas aeronaves de forma sincronizada.",
+    id: "swarm",
+    index: "03",
+    tag: "Coordenação inteligente",
+    name: "VoxAir Swarm",
+    title: "Uma missão. Múltiplas aeronaves.",
+    body: "Software projetado para distribuir tarefas, coordenar aeronaves e acompanhar as condições operacionais da frota, com supervisão humana.",
+    image: "/images/swarm-operacao.webp",
+    alt: "Representação de quatro drones agrícolas operando de maneira coordenada",
     points: [
-      "Divisão automática da missão entre aeronaves",
-      "Execução sincronizada com monitoramento humano",
-      "Acompanhamento da operação em andamento",
+      "Planejamento de missões",
+      "Divisão inteligente de talhões",
+      "Gerenciamento de frota",
+      "Coordenação com a estação robótica",
     ],
   },
   {
-    tag: "Dados",
-    title: "Registro operacional",
-    body: "Cada missão gera um histórico do que foi aplicado, onde e quando — insumo para gestão agronômica, rastreabilidade e melhoria contínua da operação.",
+    id: "inteligencia-agricola",
+    index: "04",
+    tag: "Inteligência artificial e dados",
+    name: "VoxAir Intelligence",
+    title: "Da imagem à decisão agronômica.",
+    body: "Uma camada de inteligência agrícola projetada para interpretar imagens, identificar possíveis anomalias e apoiar a definição de regiões prioritárias de manejo.",
+    image: "/images/inteligencia-fitopatologia.webp",
+    alt: "Representação conceitual de inteligência artificial identificando possíveis anomalias em folhas de soja",
     points: [
-      "Histórico por talhão e por missão",
-      "Base para comparação entre operações",
-      "Fundação para inteligência futura da plataforma",
+      "Imagens RGB e multiespectrais",
+      "Visão computacional",
+      "Identificação de possíveis anomalias",
+      "Mapas e histórico georreferenciado",
     ],
   },
 ];
@@ -78,57 +126,134 @@ function SolucoesPage() {
         <Container className="py-20 sm:py-24">
           <Reveal>
             <p className="eyebrow">Soluções</p>
-            <h1 className="mt-4 max-w-3xl text-4xl leading-tight font-semibold sm:text-5xl">
-              Uma plataforma integrada, não um equipamento avulso
+
+            <h1 className="mt-4 max-w-4xl text-4xl leading-tight font-semibold sm:text-5xl">
+              Quatro tecnologias.
+              Uma plataforma integrada.
             </h1>
+
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Drone, Dock, software e dados formam um único sistema operacional para aplicação
-              agrícola. O ganho está na integração entre eles.
+              Engenharia aeronáutica, robótica e inteligência
+              artificial aplicadas à agricultura de precisão.
+            </p>
+
+            <p className="mt-5 text-sm text-muted-foreground">
+              Conceitos tecnológicos em desenvolvimento.
             </p>
           </Reveal>
         </Container>
       </div>
 
-      <Section>
-        <div className="grid gap-6 md:grid-cols-2">
-          {blocks.map((b, i) => (
-            <Reveal as="article" key={b.title} delay={i * 60} className="rounded-lg border border-border bg-card p-7">
-              <p className="eyebrow text-accent">{b.tag}</p>
-              <h2 className="mt-3 text-xl font-semibold">{b.title}</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
-              <ul className="mt-5 space-y-2 border-t border-border pt-5 text-sm">
-                {b.points.map((p) => (
-                  <li key={p} className="flex gap-2.5">
-                    <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
-                    <span className="text-muted-foreground">{p}</span>
+      {solucoes.map((item, i) => (
+        <Section
+          key={item.id}
+          id={item.id}
+          tone={i % 2 === 0 ? undefined : "surface"}
+        >
+          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+            <Reveal
+              className={`overflow-hidden rounded-xl border border-border ${
+                i % 2 !== 0 ? "lg:order-2" : ""
+              }`}
+            >
+              <Photo
+                src={item.image}
+                alt={item.alt}
+                ratio="aspect-video"
+              />
+            </Reveal>
+
+            <Reveal
+              delay={100}
+              className={i % 2 !== 0 ? "lg:order-1" : ""}
+            >
+              <p className="eyebrow text-accent">
+                {item.index} / {item.tag}
+              </p>
+
+              <p className="mt-4 text-sm font-medium tracking-wide">
+                {item.name}
+              </p>
+
+              <h2 className="mt-3 text-3xl leading-tight font-semibold sm:text-4xl">
+                {item.title}
+              </h2>
+
+              <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+                {item.body}
+              </p>
+
+              <ul className="mt-6 space-y-3">
+                {item.points.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-center gap-3 text-sm"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 shrink-0 rounded-full bg-accent"
+                    />
+
+                    <span className="text-muted-foreground">
+                      {point}
+                    </span>
                   </li>
                 ))}
               </ul>
+
+              {item.id === "inteligencia-agricola" && (
+                <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
+                  Capacidades previstas, sujeitas ao desenvolvimento
+                  tecnológico e à validação agronômica.
+                </p>
+              )}
             </Reveal>
-          ))}
-        </div>
-      </Section>
+          </div>
+        </Section>
+      ))}
 
       <Section tone="surface">
         <SectionHeader
-          eyebrow="Swarm"
-          title="Frota autônoma coordenada por software"
-          description="Um swarm é um conjunto de drones que opera como uma unidade integrada: o software divide a área em setores, distribui as missões entre os drones e sincroniza a execução em tempo real. Um operador humano monitora a operação e pode intervir a qualquer momento."
+          eyebrow="Integração tecnológica"
+          title="Do mapeamento à aplicação."
+          description="Um ciclo integrado de operação aérea, automação terrestre e inteligência agrícola."
         />
+
         <MissionFlow />
+
+        <Reveal className="mt-8">
+          <p className="text-sm text-muted-foreground">
+            Arquitetura conceitual em desenvolvimento,
+            prevista para operação com supervisão humana.
+          </p>
+
+          <Link
+            to="/tecnologia"
+            className="mt-5 inline-flex rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-secondary"
+          >
+            Explore nossa tecnologia →
+          </Link>
+        </Reveal>
       </Section>
 
-      <Section>
-        <SectionHeader
-          eyebrow="Serviços"
-          title="Como a solução chega ao produtor"
-          description="A entrada de mercado prevista é pela operação: pulverização como serviço, executada pela própria VoxAir. Isso encurta o ciclo de validação técnica e comercial antes da venda de hardware e software."
-        />
-        <Reveal className="mt-8">
+      <Section tone="deep">
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow text-deep-foreground/60">
+            VoxAir Systems
+          </p>
+
+          <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">
+            Engenharia para transformar o campo.
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-xl leading-relaxed text-deep-foreground/70">
+            Conheça nossa proposta de desenvolvimento
+            tecnológico e oportunidades de parceria.
+          </p>
+
           <Link
             to="/contato"
-            search={{ assunto: "Operação" }}
-            className="inline-flex rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            className="mt-8 inline-flex rounded-md bg-accent px-6 py-3 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
           >
             Fale com a VoxAir
           </Link>
