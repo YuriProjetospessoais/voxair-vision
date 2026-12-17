@@ -7,7 +7,7 @@ import {
 } from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
 import { MissionFlow } from "@/components/site/MissionFlow";
-import { Photo } from "@/components/site/Photo";
+
 
 export const Route = createFileRoute("/solucoes")({
   head: () => ({
@@ -157,7 +157,21 @@ function SolucoesPage() {
               }`}
             >
               <Photo
-                src={item.image}
+                
+<figure className="relative aspect-video w-full overflow-hidden">
+  <img
+    src={item.image}
+    alt={item.alt}
+    loading="eager"
+    decoding="async"
+    className="block h-full w-full object-cover"
+  />
+
+  <figcaption className="absolute right-2 bottom-2 rounded bg-black/60 px-2 py-0.5 text-[10px] text-white">
+    Imagem ilustrativa
+  </figcaption>
+</figure>
+
                 alt={item.alt}
                 ratio="aspect-video"
               />
