@@ -6,18 +6,21 @@ import { Photo } from "@/components/site/Photo";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "VoxAir Systems — Sistemas autônomos para a agricultura" },
+     { title: "VoxAir Systems — Robótica e Inteligência Agrícola" },,
       {
-        name: "description",
-        content:
-          "A VoxAir Systems desenvolve uma plataforma integrada de hardware, software e dados para pulverização agrícola de precisão com frotas de drones coordenadas.",
-      },
-      { property: "og:title", content: "VoxAir Systems — Sistemas autônomos para a agricultura" },
+  name: "description",
+  content:
+    "Desenvolvimento de sistemas agrícolas integrados com drones coordenados, automação robótica e inteligência artificial para agricultura de precisão.",
+},
+     {
+  property: "og:title",
+  content: "VoxAir Systems — Robótica e Inteligência Agrícola",
+},
       {
-        property: "og:description",
-        content:
-          "Robótica aplicada à agricultura: drones, Dock, software de coordenação de frota e dados operacionais em um único sistema.",
-      },
+  property: "og:description",
+  content:
+    "Drones coordenados, automação robótica e inteligência agrícola em uma única plataforma tecnológica.",
+},
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
       { name: "twitter:card", content: "summary_large_image" },
