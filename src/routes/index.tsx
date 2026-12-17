@@ -191,74 +191,101 @@ function Problema() {
 }
 
 
+
 function Solucao() {
+  const solucoes = [
+    {
+      index: "01",
+      tag: "Hardware aéreo",
+      title: "Drones agrícolas",
+      body: "Aeronaves projetadas para aplicação de precisão e operação coordenada.",
+      image: "/images/solucao-drone.webp",
+      alt: "Drone agrícola pulverizando uma lavoura",
+    },
+    {
+      index: "02",
+      tag: "Automação terrestre",
+      title: "Dock robótico",
+      body: "Estação projetada para automatizar a troca de baterias e o abastecimento de calda.",
+      image: "/images/solucao-dock.webp",
+      alt: "Representação de drone agrícola pousado em uma plataforma",
+    },
+    {
+      index: "03",
+      tag: "Software",
+      title: "Swarm Control",
+      body: "Planejamento, distribuição e coordenação inteligente de missões entre múltiplas aeronaves.",
+      image: "/images/solucao-software.webp",
+      alt: "Representação conceitual de uma frota coordenada de drones",
+    },
+    {
+      index: "04",
+      tag: "Inteligência artificial",
+      title: "Agro Intelligence",
+      body: "Análise de imagens agrícolas para identificar possíveis anomalias e orientar decisões agronômicas.",
+      image: "/images/solucao-dados.webp",
+      alt: "Mapa ilustrativo de variabilidade da vegetação",
+    },
+  ];
+
   return (
     <Section id="solucao">
       <SectionHeader
         index="02"
         eyebrow="A solução"
-        title="Um sistema integrado — não apenas um drone"
-        description="A VoxAir combina quatro componentes que só entregam valor quando funcionam juntos: drone, Dock, software e dados."
+        title="Quatro tecnologias. Um único sistema."
+        description="Uma plataforma projetada para conectar operação aérea, automação terrestre e inteligência agrícola."
       />
-      <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-        <TechnicalCard
-          index="01"
-          tag="Hardware aéreo"
-          title="Drone"
-          body="Aeronave de aplicação projetada para operar como parte de uma frota, dirigida por missão definida em software."
-          items={["Aplicação dirigida por missão", "Telemetria de cada voo"]}
-          image="/images/solucao-drone.webp"
-          imageAlt="Drone agrícola sobre linhas de cultura"
-        />
-        <TechnicalCard
-          delay={60}
-          index="02"
-          tag="Infraestrutura de solo"
-          title="Dock"
-          body="Ponto de apoio que concentra recarga e preparação entre missões, reduzindo o trabalho manual repetitivo."
-          items={["Ciclo contínuo entre voos", "Menos intervenção manual"]}
-          image="/images/solucao-dock.webp"
-          imageAlt="Plataforma de solo simples com um drone pousado"
-        />
-        <TechnicalCard
-          delay={120}
-          index="03"
-          tag="Software"
-          title="Coordenação de frota"
-          body="Camada que transforma uma área em missões executáveis e as distribui entre múltiplas aeronaves de forma sincronizada."
-          items={["Divisão automática da missão", "Supervisão humana da operação"]}
-          image="/images/solucao-software.webp"
-          imageAlt="Tablet com mapa de lavoura dividido em zonas de missão"
-        />
-        <TechnicalCard
-          delay={180}
-          index="04"
-          tag="Dados"
-          title="Registro operacional"
-          body="Cada missão gera histórico do que foi aplicado, onde e quando — base para gestão agronômica e rastreabilidade."
-          items={["Histórico por talhão", "Base para inteligência futura"]}
-          image="/images/solucao-dados.webp"
-          imageAlt="Agrônomo analisando um painel de dados no campo"
-        />
+
+      <div className="mt-10 grid gap-8 md:grid-cols-2">
+        {solucoes.map((item, i) => (
+          <Reveal
+            key={item.index}
+            delay={i * 70}
+            className="overflow-hidden rounded-xl border border-border bg-card"
+          >
+            <Photo
+              src={item.image}
+              alt={item.alt}
+              ratio="aspect-video"
+            />
+
+            <div className="p-6 sm:p-8">
+              <p className="eyebrow flex items-center gap-2">
+                <span className="text-accent">
+                  {item.index}
+                </span>
+                {item.tag}
+              </p>
+
+              <h3 className="mt-3 text-2xl font-semibold">
+                {item.title}
+              </h3>
+
+              <p className="mt-3 max-w-[48ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {item.body}
+              </p>
+            </div>
+          </Reveal>
+        ))}
       </div>
 
-      <Reveal delay={120} className="mt-8 rounded-lg border border-border bg-surface p-7">
-        <h3 className="text-lg font-semibold">O valor está na integração</h3>
-        <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
-          Drones existem no mercado. O que a VoxAir constrói é o sistema que faz uma frota operar de
-          forma coordenada, se manter em ciclo com o Dock e transformar cada aplicação em dado
-          utilizável. Essa engenharia de integração é o produto.
+      <Reveal className="mt-10 text-center">
+        <p className="mb-5 text-xs text-muted-foreground">
+          Conceitos tecnológicos em desenvolvimento.
         </p>
+
         <Link
           to="/solucoes"
-          className="mt-6 inline-flex text-sm font-medium underline-offset-4 hover:underline"
+          className="inline-flex rounded-md border border-border px-6 py-3 text-sm font-medium transition-colors hover:bg-secondary"
         >
-          Ver soluções em detalhe →
+          Explore nossas soluções →
         </Link>
       </Reveal>
     </Section>
   );
 }
+
 
 function Mercado() {
   return (
