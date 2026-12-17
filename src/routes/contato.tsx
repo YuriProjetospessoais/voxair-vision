@@ -8,6 +8,7 @@ const PERFIS = [
   "Investidor",
   "Parceiro estratégico",
   "Cliente / operação agrícola",
+  "Aquisição futura de kit / SaaS",
   "Engenharia / tecnologia",
   "Outro",
 ] as const;
@@ -16,9 +17,10 @@ type Perfil = (typeof PERFIS)[number];
 
 /** Mapeia o parâmetro ?assunto= da URL para um perfil do formulário. */
 function perfilFromAssunto(assunto?: string): Perfil {
-  if (!assunto) return "Investidor";
+  if (!assunto) return "Outro";
   const a = assunto.toLowerCase();
   if (a.includes("invest")) return "Investidor";
+  if (a.includes("kit") || a.includes("saas") || a.includes("aquisi")) return "Aquisição futura de kit / SaaS";
   if (a.includes("parceria")) return "Parceiro estratégico";
   if (a.includes("opera") || a.includes("agri") || a.includes("cliente") || a.includes("produtor"))
     return "Cliente / operação agrícola";
@@ -38,7 +40,7 @@ export const Route = createFileRoute("/contato")({
       {
         name: "description",
         content:
-          "Fale com a VoxAir Systems: investidores, parceiros estratégicos e produtores agrícolas interessados em pulverização autônoma de precisão.",
+          "Fale com a VoxAir Systems: investidores, parceiros estratégicos, produtores e interessados em serviços agrícolas, kits integrados e SaaS.",
       },
       { property: "og:title", content: "Contato — VoxAir Systems" },
       {
@@ -164,8 +166,7 @@ function ContatoPage() {
               Fale com a VoxAir
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Investidores, parceiros estratégicos e produtores: envie sua mensagem e retornamos
-              pelo e-mail informado.
+              Investidores, parceiros, produtores e interessados na tecnologia: registre seu interesse e converse com a VoxAir.
             </p>
           </Reveal>
         </Container>
@@ -182,8 +183,7 @@ function ContatoPage() {
                 <CheckCircle2 aria-hidden="true" className="mx-auto size-12 text-accent" />
                 <h2 className="mt-5 text-2xl font-semibold">Mensagem preparada</h2>
                 <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-                  Seu aplicativo de e-mail foi aberto com a mensagem preenchida para
-                  voxairsystems@gmail.com. Se não abriu, envie diretamente para{" "}
+                  Tentamos abrir seu aplicativo de e-mail com a mensagem preparada. Revise e envie a mensagem por lá. O site não confirma o envio. Se o aplicativo não abriu, escreva diretamente para{" "}
                   <a
                     href="mailto:voxairsystems@gmail.com"
                     className="font-medium text-foreground underline-offset-4 hover:underline"
@@ -343,11 +343,10 @@ function ContatoPage() {
                   {status === "loading" && (
                     <Loader2 aria-hidden="true" className="size-4 animate-spin" />
                   )}
-                  {status === "loading" ? "Preparando envio…" : "Enviar mensagem"}
+                  {status === "loading" ? "Preparando envio…" : "Preparar e-mail"}
                 </button>
                 <p className="mt-3 text-xs text-muted-foreground">
-                  O envio abre seu aplicativo de e-mail com a mensagem preenchida para
-                  voxairsystems@gmail.com.
+                  Ao continuar, o site tenta abrir seu aplicativo de e-mail. Você precisará confirmar o envio nele. Nenhuma mensagem é enviada automaticamente pelo formulário.
                 </p>
               </form>
             )}
@@ -373,8 +372,13 @@ function ContatoPage() {
             <div className="rounded-lg border border-border p-6">
               <p className="eyebrow">Operação agrícola</p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Produtores interessados na operação de pulverização como serviço podem registrar
-                interesse pelo formulário, selecionando o perfil correspondente.
+                Produtores, cooperativas e prestadores de serviços de todo o Brasil podem registrar interesse em aplicações, mapeamento e monitoramento agrícola.
+              </p>
+            </div>
+            <div className="rounded-lg border border-border p-6">
+              <p className="eyebrow">Kit integrado e SaaS</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Registre interesse na aquisição futura da plataforma integrada. Informe sua região, culturas atendidas e necessidades operacionais. O produto e as condições comerciais estão em desenvolvimento.
               </p>
             </div>
           </Reveal>
