@@ -33,7 +33,7 @@ const comparacao = [
   ["Pulverizador terrestre", "Capacidade de aplicação em grandes áreas", "Tráfego sobre o solo e condições de acesso"],
   ["Aeronave agrícola tripulada", "Cobertura de grandes extensões", "Infraestrutura, logística e requisitos operacionais"],
   ["Drone agrícola convencional", "Flexibilidade e aplicação localizada", "Autonomia energética e reposição de calda"],
-  ["Plataforma VoxAir (conceito)", "Integração de frota, Dock e dados", "Desempenho, segurança e viabilidade ainda a validar"],
+  ["Plataforma VoxAir", "Integração de frota, Dock e dados", "Desempenho, segurança e viabilidade ainda a validar"],
 ];
 
 const dimensionamento = [
